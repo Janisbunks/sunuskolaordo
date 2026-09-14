@@ -22,7 +22,7 @@
       <div class="lg:col-span-6">
         <div class="space-y-6">
           <x-logo type="primary" class="[&_img]:max-h-[90px] [&_img]:filter [&_img]:brightness-0 [&_img]:invert" />
-          <p class="text-gray-300 leading-relaxed">Profesionāla suņu apmācība un uzvedības korekcija. Palīdzam jums un jūsu mīlulim kļūt par labāko komandu!</p>
+          <p class="text-gray-300 leading-relaxed">Profesionāla, uz ētisku pieeju balstīta suņu saimnieku izglītošana un suņu apmācība, kas balstīta uz izpratni par suņu dabiskajām nepieciešamībām un psiholoģiju!</p>
           <div class="flex gap-4 items-center">
             <x-social-media />
           </div>
@@ -79,6 +79,14 @@
               </div>
               <span class="font-medium">sunuskolaordo@inbox.lv</span>
             </a>
+            <p class="text-white">SIA SUŅU SKOLA ORDO</p>
+            <p class="text-white !mt-0">Reģ.nr. 40203476865</p>
+            <a class="text-white underline" href="https://maps.app.goo.gl/z5MnKEBE2C4nSeBU8" target="_blank"
+              >Vītolu iela 3-6, Salaspils, LV-2169</a
+            >
+            <p class="text-white !mt-0">Banka: AS Swedbank</p>
+            <p class="text-white !mt-0">Konta nr.: LV35HABA0551054540256</p>
+            <p class="text-white !mt-0">SWIFT: HABALV22</p>
           </div>
         </div>
       </div>
@@ -95,7 +103,7 @@
       <div class="flex items-center gap-6 text-sm">
         <a href="@permalink(52)" class="hover:text-white transition-colors duration-300">Kontakti</a>
         <span class="text-gray-600">•</span>
-        <a href="#" class="hover:text-white transition-colors duration-300">Privātuma politika</a>
+        <a href="/distances-ligums/" class="hover:text-white transition-colors duration-300">Distances līgums</a>
       </div>
     </div>
   </div>

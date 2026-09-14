@@ -8,6 +8,5 @@
       {!! __('Sorry, but the page you are trying to view does not exist.', 'radicle') !!}
     </x-alert>
 
-    {!! get_search_form(false) !!}
   @endif
 @endsection
