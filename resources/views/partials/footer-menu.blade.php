@@ -1,13 +1,9 @@
 @if ($footerNav)
-  <div class="space-y-1">
+  <ul class="m-0 flex list-none flex-col gap-3 p-0">
     @foreach ($footerNav as $item)
-      <a
-        class="font-medium text-base text-white block hover:text-cyan-400"
-        href="{{ $item->url }}"
-        title="Lasīt par {{ $item->label }}"
-      >
-        {!! $item->label !!}
-      </a>
+      <li>
+        <a class="text-muted no-underline hover:text-accent" href="{{ $item->url }}">{!! $item->label !!}</a>
+      </li>
     @endforeach
-  </div>
+  </ul>
 @endif

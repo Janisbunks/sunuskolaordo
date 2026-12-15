@@ -1,18 +1,33 @@
 @extends ('layouts.app')
 
+@section ('full-width', true)
+
 @section ('before-content')
-  @include ('sections.hero')
-@endsection
+  <main id="main">
+    @include ('sections.hero')
 
-@section ('content')
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    @while (have_posts())
-      @php (the_post())
-      @includeFirst (['partials.content-' . get_post_type(), 'partials.content'])
-    @endwhile
-  </div>
-@endsection
+    <section class="ds bg-white" aria-label="Raksti">
+      <div class="mx-auto flex max-w-site flex-col gap-12 px-6 py-24">
+        @if ($articles->isNotEmpty())
+          <div class="grid gap-7 [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">
+            @foreach ($articles as $article)
+              <x-ds.article-card :article="$article" />
+            @endforeach
+          </div>
+        @else
+          <p class="m-0 text-center text-muted">Pagaidām šeit nav neviena raksta.</p>
+        @endif
 
-@section ('after-content')
-  @include ('sections.kontakt-sekcija')
+        @if ($pagination)
+          <nav aria-label="Lapas" class="flex flex-wrap items-center justify-center gap-2">
+            @foreach ($pagination as $link)
+              {!! $link !!}
+            @endforeach
+          </nav>
+        @endif
+      </div>
+    </section>
+
+    @include ('sections.kontakt-sekcija')
+  </main>
 @endsection

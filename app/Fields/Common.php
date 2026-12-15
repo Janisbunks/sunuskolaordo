@@ -23,6 +23,20 @@ class Common extends Field
         $fields
             ->addText('h1', [
                 'instructions' => 'Specify a custom H1 to override the default setting.'
+            ])
+            ->addText('hero_subtitle', [
+                'label' => 'Hero apakšvirsraksts',
+                'instructions' => 'Neobligāts teksts zem virsraksta lapas augšā.',
+            ])
+            ->addImage('hero_image', [
+                'label' => 'Hero fona attēls',
+                'instructions' => 'Neobligāts. Ja nav norādīts, tiek izmantots noklusējuma attēls.',
+                'return_format' => 'id',
+                'preview_size' => 'medium',
+            ])
+            ->addText('hero_focus', [
+                'label' => 'Hero attēla fokuss',
+                'instructions' => 'CSS object-position, piem. "55% 22%" (horizontāli, vertikāli). Tukšs = noklusējums.',
             ]);
 
         return $fields->build();

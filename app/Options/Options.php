@@ -142,6 +142,68 @@ class Options extends Field
       ->endRepeater()
       ->endGroup()
 
+      ->addGroup('tuvakas_grupas', [
+        'label' => 'Tuvākās nodarbības (plānotās grupas)',
+        'instructions' => 'Sākumlapā rāda 3 tuvākās grupas. Grupas, kuru sākuma datums ir pagājis, tiek paslēptas automātiski.',
+      ])
+      ->addRepeater('grupa', [
+        'label' => 'Grupas',
+        'layout' => 'block',
+        'button_label' => 'Pievienot grupu',
+      ])
+      ->addPostObject('nodarbiba', [
+        'label' => 'Nodarbība',
+        'post_type' => ['nodarbibas'],
+        'return_format' => 'id',
+        'required' => 1,
+        'wrapper' => ['width' => '40'],
+      ])
+      ->addDatePicker('start_date', [
+        'label' => 'Sākuma datums',
+        'display_format' => 'd.m.Y',
+        'return_format' => 'Y-m-d',
+        'first_day' => 1,
+        'required' => 1,
+        'wrapper' => ['width' => '20'],
+      ])
+      ->addSelect('weekday', [
+        'label' => 'Nedēļas diena',
+        'choices' => [
+          'Pirmdienās' => 'Pirmdienās',
+          'Otrdienās' => 'Otrdienās',
+          'Trešdienās' => 'Trešdienās',
+          'Ceturtdienās' => 'Ceturtdienās',
+          'Piektdienās' => 'Piektdienās',
+          'Sestdienās' => 'Sestdienās',
+          'Svētdienās' => 'Svētdienās',
+        ],
+        'allow_null' => 1,
+        'wrapper' => ['width' => '20'],
+      ])
+      ->addText('time', [
+        'label' => 'Laiks',
+        'placeholder' => '18:00',
+        'wrapper' => ['width' => '20'],
+      ])
+      ->addText('location', [
+        'label' => 'Vieta',
+        'placeholder' => 'PetCity Akropole',
+        'wrapper' => ['width' => '40'],
+      ])
+      ->addNumber('spots_total', [
+        'label' => 'Vietu skaits kopā',
+        'min' => 0,
+        'wrapper' => ['width' => '30'],
+      ])
+      ->addNumber('spots_taken', [
+        'label' => 'Aizņemtās vietas',
+        'min' => 0,
+        'default_value' => 0,
+        'wrapper' => ['width' => '30'],
+      ])
+      ->endRepeater()
+      ->endGroup()
+
       ->addGroup('product_variant')
       ->addRepeater('variant', [
         'label' => 'Izmēri un Cenas',
@@ -162,8 +224,34 @@ class Options extends Field
         'label' => 'Upload File',
         'instructions' => 'Upload PDF or image files',
         'required' => 1,
-        'mime_types' => 'pdf, jpg, jpeg, png, gif',
+        'mime_types' => 'pdf, jpg, jpeg, png, gif, webp',
         'return_format' => 'array'
+      ])
+      ->addSelect('type', [
+        'label' => 'Veids',
+        'choices' => [
+          'Diploms' => 'Diploms',
+          'Kurss' => 'Kurss',
+          'Seminārs' => 'Seminārs',
+          'Lekcija' => 'Lekcija',
+          'Konference' => 'Konference',
+        ],
+        'allow_null' => 1,
+        'wrapper' => ['width' => '25'],
+      ])
+      ->addText('year', [
+        'label' => 'Gads',
+        'wrapper' => ['width' => '15'],
+      ])
+      ->addText('organiser', [
+        'label' => 'Organizators (nav obligāts)',
+        'wrapper' => ['width' => '60'],
+      ])
+      ->addImage('thumbnail', [
+        'label' => 'Priekšskatījuma attēls',
+        'instructions' => 'Vajadzīgs tikai PDF failiem: attēls ar dokumenta 1. lapu. Ja tukšs, rāda "PDF" ikonu.',
+        'return_format' => 'id',
+        'preview_size' => 'thumbnail',
       ])
       ->endRepeater()
       ->endGroup()

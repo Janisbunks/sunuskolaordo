@@ -4,10 +4,11 @@
 
 @extends ('layouts.app')
 
-@section ('before-content')
-  @include ('sections.hero')
-@endsection
+@section ('full-width', true)
 
-@section ('after-content')
-  @include ('sections.kontakt-sekcija')
+@section ('before-content')
+  <main id="main">
+    @include ('sections.hero')
+    @include ('sections.kontakt-sekcija')
+  </main>
 @endsection

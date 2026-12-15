@@ -191,7 +191,7 @@
           {{-- RIGHT: Product Info --}}
           <div class="flex flex-col">
             {{-- Product Title --}}
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3">{{ get_the_title() }}</h1>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3">{{ get_the_title() }}</h2>
 
             {{-- Dynamic Price --}}
             <div class="mb-6">

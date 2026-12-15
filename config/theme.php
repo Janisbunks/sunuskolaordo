@@ -65,7 +65,9 @@ return [
          * @link https://roots.io/products/soil/
          */
         'soil' =>  [
-            'clean-up',
+            // clean_html5_markup is off: Soil 4.1.1's DOM helper leaves stray `8"-->`
+            // text after every <script>/<link> tag with libxml 2.13+.
+            'clean-up' => ['clean_html5_markup' => false],
             'nav-walker',
             'nice-search',
             'relative-urls' => php_sapi_name() !== 'cli',

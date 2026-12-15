@@ -3,20 +3,28 @@
 @import 'tailwindcss/utilities';
 
 @layer base {
-  * {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /*
+   * Legacy theme defaults. Elements inside `.ds` (the redesigned homepage
+   * sections, header and footer) are excluded so they follow the design
+   * system: Inter body text, no global margins, no list bullets.
+   */
+  *:where(:not(.ds, .ds *)) {
     transition-property: all;
     transition-timing-function: ease-in-out;
     transition-duration: 200ms;
     font-family: 'Source Serif 4', serif;
-    scroll-behavior: smooth;
   }
 
-  h2 {
+  h2:where(:not(.ds *)) {
     @apply text-3xl lg:text-4xl font-bold;
   }
 
-  * p,
-  * ul {
+  p:where(:not(.ds *)),
+  ul:where(:not(.ds *)) {
     @apply text-base mb-5 font-source;
   }
 
@@ -24,12 +32,20 @@
     @apply mb-5;
   }
 
-  ul {
-    @apply mb-5;
+  ul li:where(:not(.ds *)) {
+    @apply list-disc list-inside;
   }
 
-  ul li {
-    @apply list-disc list-inside;
+  .ds {
+    @apply font-sans text-body;
+
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .ds a,
+  .ds button {
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
   }
 }
 @keyframes fade-in {
@@ -63,10 +79,6 @@
 .animate-fade-in-delay {
   animation: fade-in-delay 1s ease-out 0.3s forwards;
   opacity: 0;
-}
-
-.logged-in header {
-  @apply top-12 lg:top-8;
 }
 
 .wpcf7-submit {
@@ -213,4 +225,126 @@ ol {
 
 .has-text-align-center {
   text-align: center;
+}
+
+/*
+ * Redesign (ordo-sakumlapa) — contact form and review carousel.
+ * Scoped to `.ds` so the legacy CF7 styles above keep working elsewhere.
+ */
+.ds .wpcf7-form {
+  @apply flex flex-col gap-8 p-0;
+}
+
+.ds .ds-fieldset {
+  @apply m-0 flex min-w-0 flex-col gap-4 border-0 p-0;
+}
+
+.ds .ds-fieldset legend {
+  @apply mb-4 p-0 font-serif text-xl font-bold text-ink;
+}
+
+.ds .ds-fields {
+  @apply grid gap-4;
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.ds .wpcf7-form label {
+  @apply flex flex-col gap-2 text-sm font-semibold text-body;
+}
+
+.ds .wpcf7-form label:hover {
+  @apply text-body;
+}
+
+.ds .wpcf7-form-control-wrap {
+  @apply block;
+}
+
+.ds .wpcf7-form input[type='text'],
+.ds .wpcf7-form input[type='tel'],
+.ds .wpcf7-form input[type='email'],
+.ds .wpcf7-form select,
+.ds .wpcf7-form textarea {
+  @apply mt-0 h-[50px] w-full rounded-xl border border-line-input bg-white px-4 py-0 font-sans text-base font-normal text-body shadow-none outline-none;
+}
+
+.ds .wpcf7-form textarea {
+  @apply h-auto min-h-[120px] resize-y py-3.5;
+}
+
+.ds .wpcf7-form select {
+  @apply pr-10;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231C2033' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-size: 16px;
+}
+
+.ds .wpcf7-form input::placeholder,
+.ds .wpcf7-form textarea::placeholder {
+  @apply text-faint;
+}
+
+.ds .wpcf7-form input:focus,
+.ds .wpcf7-form select:focus,
+.ds .wpcf7-form textarea:focus {
+  @apply border-accent ring-2 ring-accent/20;
+}
+
+.ds .wpcf7-form .wpcf7-not-valid {
+  @apply border-red-600;
+}
+
+.ds .wpcf7-form .wpcf7-not-valid-tip {
+  @apply mt-1.5 text-[13px] font-medium text-red-700;
+}
+
+.ds .wpcf7-form input[type='submit'] {
+  @apply m-0 flex h-14 w-full max-w-none cursor-pointer items-center justify-center rounded-full border-0 bg-accent px-6 font-sans text-base font-semibold text-white hover:scale-100 hover:bg-accent-hover;
+}
+
+.ds .wpcf7-spinner {
+  @apply static mx-auto -mt-4 block;
+}
+
+.ds .wpcf7-form .wpcf7-response-output {
+  @apply m-0 rounded-xl border px-4 py-3 text-[15px];
+}
+
+.ds .wpcf7-form.sent .wpcf7-response-output {
+  @apply border-ok/30 bg-cream text-ok;
+}
+
+.ds .wpcf7-form.invalid .wpcf7-response-output,
+.ds .wpcf7-form.failed .wpcf7-response-output,
+.ds .wpcf7-form.spam .wpcf7-response-output {
+  @apply border-accent/30 bg-accent-tint text-accent-hover;
+}
+
+.ds .ds-dot {
+  @apply block h-2 w-2 cursor-pointer rounded-full bg-line-dot;
+
+  transition: width 200ms ease, background-color 200ms ease;
+}
+
+.ds .ds-dot-active {
+  @apply w-7 bg-accent;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+/* Raksti listing pagination (paginate_links markup) */
+.ds .page-numbers {
+  @apply inline-flex h-11 min-w-[44px] items-center justify-center rounded-full border border-line-input bg-white px-4 text-[15px] font-semibold text-ink no-underline hover:border-ink;
+}
+
+.ds .page-numbers.current {
+  @apply border-ink bg-ink text-white;
+}
+
+.ds .page-numbers.dots {
+  @apply border-transparent bg-transparent;
 }

@@ -36,6 +36,10 @@ foreach ($cart as $cartKey => $item) {
 
 @extends ('layouts.app')
 
+@section ('before-content')
+  @include ('sections.hero')
+@endsection
+
 @section ('content')
   <div
     class="bg-gray-50 min-h-screen py-12"
@@ -107,8 +111,6 @@ foreach ($cart as $cartKey => $item) {
 }"
   >
     <div class="max-w-5xl mx-auto px-6">
-      <h1 class="text-4xl font-bold mb-8 text-gray-900">Pasūtījuma Noformēšana</h1>
-
       @if (empty($cart))
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
           <svg class="w-24 h-24 mx-auto text-gray-300 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

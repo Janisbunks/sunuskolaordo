@@ -18,5 +18,5 @@ Config::define('DISALLOW_INDEXING', true);
 
 ini_set('display_errors', '1');
 
-// Enable plugin and theme updates and installation from the admin
+// Disable core, plugin and theme updates from the admin (manage via composer)
 Config::define('DISALLOW_FILE_MODS', false);

@@ -15,7 +15,7 @@ return [
   'post_types' => [
     'nodarbibas' => [
       'menu_icon' => 'dashicons-admin-page',
-      'supports' => ['title', 'editor', 'author', 'revisions'],
+      'supports' => ['title', 'editor', 'author', 'revisions', 'page-attributes'],
       'show_in_rest' => true,
       'publicly_queryable' => true,
       'has_archive' => false,

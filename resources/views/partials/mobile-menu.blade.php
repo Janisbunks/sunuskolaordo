@@ -1,93 +1,54 @@
-<nav>
-  <div
-    :class="{ block: open, hidden: !open }"
-    x-show="open"
-    class="hidden bg-white mt-5 xl:hidden px-4 py-4 h-[75vh] overflow-y-scroll"
-    x-transition:enter.duration.300ms
-  >
-    <div>
-      @if ($navigation)
-        @foreach ($navigation as $item)
-          @if ($item->children)
-            <div
-              x-data="{ open: false }"
-              x-cloak
-              x-on:click="open = !open"
-              class="relative !ml-0 mt-0 border-t border-grey"
-              @click.stop
+@php
+$email = trim((get_field('contact_information', 'option') ?: [])['email_address'] ?? '');
+@endphp
+
+<nav
+  id="mobile-menu"
+  aria-label="Mobilā navigācija"
+  x-show="open"
+  x-cloak
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 -translate-y-2"
+  x-transition:enter-end="opacity-100 translate-y-0"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 translate-y-0"
+  x-transition:leave-end="opacity-0 -translate-y-2"
+  class="absolute inset-x-0 top-full max-h-[calc(100vh-81px)] overflow-y-auto border-b border-line bg-white shadow-[0_12px_32px_rgba(28,32,51,0.10)] nav:hidden"
+>
+  <ul class="m-0 list-none px-6 py-3">
+    @foreach ($navigation ?? [] as $item)
+      <li class="border-b border-line last:border-b-0" @if ($item->children) x-data="{ sub: false }" @endif>
+        @if ($item->children)
+          <div class="flex items-center justify-between">
+            <a href="{{ $item->url }}" class="flex min-h-[52px] flex-1 items-center text-base font-medium no-underline {{ $item->active ? 'text-accent font-semibold' : 'text-body' }}">{!! $item->label !!}</a>
+            <button
+              type="button"
+              class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-ink"
+              :aria-expanded="sub.toString()"
+              aria-label="Rādīt apakšsadaļas: {{ wp_strip_all_tags($item->label) }}"
+              @click="sub = !sub"
             >
-              <x-mobile-nav-link href="{{ $item->url }}" :active="$item->active">
-                {!! $item->label !!}
-                <div
-                  x-bind:class="{ 'rotate-180': open }"
-                  class="absolute right-4 transition-transform duration-200 pointer-events-none z-[40]"
-                >
-                  <svg class="[&_path]:group-hover:fill-white -rotate-90" xmlns="http://www.w3.org/2000/svg" width="6" height="7" viewBox="0 0 6 7" fill="none">
-                    <path d="M3 5L0 2H6L3 5Z" fill="#000" />
-                  </svg>
-                </div>
-              </x-mobile-nav-link>
-              <div
-                x-show="open"
-                :class="{ 'z-20 -mb-px': open }"
-                class="relative bg-lightDark"
-                x-transition:enter="transition ease-out duration-300"
-                x-transition:enter-start="opacity-0 transform -translate-y-2"
-                x-transition:enter-end="opacity-100 transform translate-y-0"
-                x-transition:leave="transition ease-in duration-300"
-                x-transition:leave-start="opacity-100 transform translate-y-0"
-                x-transition:leave-end="opacity-0 transform -translate-y-2"
-                display="none"
-              >
-                @foreach ($item->children as $child)
-                  @if ($child->children)
-                    <div
-                      x-data="{ open: false }"
-                      x-on:click="open = !open"
-                      class="relative !ml-0 mt-0 border-t border-grey"
-                      @click.stop
-                    >
-                      <x-mobile-nav-link href="{{ $child->url }}" class="pl-4" :active="$child->active">
-                        {!! $child->label !!}
-                        <div
-                          x-bind:class="{ 'rotate-180': open }"
-                          class="absolute right-4 transition-transform duration-200 pointer-events-none z-[50]"
-                        >
-                          <svg class="[&_path]:group-hover:fill-white -rotate-90" xmlns="http://www.w3.org/2000/svg" width="6" height="7" viewBox="0 0 6 7" fill="none">
-                            <path d="M3 5L0 2H6L3 5Z" fill="#000" />
-                          </svg>
-                        </div>
-                      </x-mobile-nav-link>
-                    </div>
-                  @else
-                    <div
-                      x-data="{ open: true }"
-                      class="relative !ml-0 mt-0 border-t border-grey pl-4"
-                      x-transition:enter="transition ease-out duration-300"
-                      x-transition:enter-start="opacity-0 transform -translate-y-2"
-                      x-transition:enter-end="opacity-100 transform translate-y-0"
-                      x-transition:leave="transition ease-in duration-300"
-                      x-transition:leave-start="opacity-100 transform translate-y-0"
-                      x-transition:leave-end="opacity-0 transform -translate-y-2"
-                      display
-                    >
-                      <x-mobile-nav-link href="{{ $child->url }}" :active="$child->active">
-                        {!! $child->label !!}
-                      </x-mobile-nav-link>
-                    </div>
-                  @endif
-                @endforeach
-              </div>
-            </div>
-          @else
-            <div x-data="{ open: true }" class="relative !ml-0 mt-0 border-t first:border-t-0 border-grey">
-              <x-mobile-nav-link href="{{ $item->url }}" :active="$item->active" class="!ml-0 !mr-5">
-                {!! $item->label !!}
-              </x-mobile-nav-link>
-            </div>
-          @endif
-        @endforeach
-      @endif
-    </div>
-  </div>
+              <x-ds.icon name="chevron-down" size="18" ::class="sub ? 'rotate-180' : ''" class="transition-transform" />
+            </button>
+          </div>
+          <ul x-show="sub" x-cloak class="m-0 list-none pb-2 pl-4">
+            @foreach ($item->children as $child)
+              <li>
+                <a href="{{ $child->url }}" class="flex min-h-[44px] items-center text-[15px] no-underline hover:text-accent {{ $child->active ? 'text-accent font-semibold' : 'text-muted' }}">{!! $child->label !!}</a>
+              </li>
+            @endforeach
+          </ul>
+        @else
+          <a href="{{ $item->url }}" class="flex min-h-[52px] items-center text-base font-medium no-underline {{ $item->active ? 'text-accent font-semibold' : 'text-body' }}" @click="open = false">{!! $item->label !!}</a>
+        @endif
+      </li>
+    @endforeach
+    @if ($email)
+      <li class="pt-3">
+        <a href="mailto:{{ $email }}" class="flex min-h-[44px] items-center gap-2 text-[15px] text-subtle no-underline">
+          <x-ds.icon name="mail" size="16" />{{ $email }}
+        </a>
+      </li>
+    @endif
+  </ul>
 </nav>

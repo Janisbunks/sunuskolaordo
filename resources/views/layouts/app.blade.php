@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
@@ -21,16 +21,19 @@
   <div id="app">
     @include ('sections.header')
     @yield ('before-content')
-    <div class="{{$container}} mt-8 @hasSection('sidebar') gap-6 lg:grid-cols-12 grid @endif">
-      <main id="main" class="@hasSection('sidebar')lg:col-span-8 @endif">
-        @yield ('content')
-      </main>
-      @hasSection ('sidebar')
-        <aside class="sidebar lg:col-span-4">
-          @yield ('sidebar')
-        </aside>
-      @endif
-    </div>
+    {{-- Templates with their own full-width sections set @section('full-width') to skip this container. --}}
+    @sectionMissing ('full-width')
+      <div class="{{$container}} mt-8 @hasSection('sidebar') gap-6 lg:grid-cols-12 grid @endif">
+        <main id="main" class="@hasSection('sidebar')lg:col-span-8 @endif">
+          @yield ('content')
+        </main>
+        @hasSection ('sidebar')
+          <aside class="sidebar lg:col-span-4">
+            @yield ('sidebar')
+          </aside>
+        @endif
+      </div>
+    @endif
     @yield ('after-content')
     @include ('sections.footer')
   </div>

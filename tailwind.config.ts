@@ -32,6 +32,7 @@ export default {
     screens: {
       sm: '600px',
       md: '768px',
+      nav: '861px',
       lg: '1024px',
       xl: '1280px',
     },
@@ -52,9 +53,34 @@ export default {
         transparent: 'transparent',
         black: '#000',
         white: '#FFF',
+        // Homepage redesign tokens (ordo-sakumlapa/DESIGN.md)
+        ink: '#1C2033',
+        body: '#23262F',
+        muted: '#4A4E59',
+        subtle: '#5B5F6B',
+        faint: '#6B6F7A',
+        cream: '#F7F3EC',
+        accent: {
+          DEFAULT: '#C2571B',
+          hover: '#9A4414',
+          tint: '#FBE9DD',
+          light: '#E07A35',
+        },
+        line: {
+          DEFAULT: '#ECE5D9',
+          soft: '#E6DDCF',
+          input: '#D9D3C7',
+          dot: '#E2DACC',
+        },
+        ok: '#3C5A34',
       },
       fontFamily: {
         source: ['"Source Serif 4"', "Source Serif Pro", "serif"],
+        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: {
+        site: '1200px',
       },
       fontSize: {
         'h2': ['20px', { lineHeight: '130%' }],

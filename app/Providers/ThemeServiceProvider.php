@@ -47,6 +47,35 @@ class ThemeServiceProvider extends SageServiceProvider
           array_merge(config('theme.sidebar.config'), $instance)
         ));
     });
+    /**
+     * Resolve Blade view templates to real paths.
+     *
+     * Acorn locates views as `../../../../resources/views/*.blade.php` (relative
+     * to the theme), but WordPress 7.1+ rejects template paths containing `..`
+     * that point outside the theme directory, so locate_template() returns ''
+     * and every page fails with "Unrecognized extension in file". Resolving the
+     * candidates here gives WordPress an absolute path Acorn can still map to a view.
+     */
+    $templateTypes = [
+      'index', '404', 'archive', 'author', 'category', 'tag', 'taxonomy', 'date',
+      'embed', 'home', 'frontpage', 'privacypolicy', 'page', 'paged', 'search',
+      'single', 'singular', 'attachment',
+    ];
+
+    foreach ($templateTypes as $templateType) {
+      add_filter("{$templateType}_template", function ($template, $type, $templates) {
+        foreach ((array) $templates as $candidate) {
+          $path = realpath(get_stylesheet_directory() . '/' . $candidate);
+
+          if ($path && is_file($path)) {
+            return $path;
+          }
+        }
+
+        return $template;
+      }, 10, 3);
+    }
+
     add_filter('wpcf7_autop_or_not', '__return_false');
     add_filter('wpcf7_form_elements', function ($content) {
       $content = preg_replace('/<(span).*?class="\s*(?:.*\s)?wpcf7-form-control-wrap(?:\s[^"]+)?\s*"[^\>]*>(.*)<\/\1>/i', '\2', $content);

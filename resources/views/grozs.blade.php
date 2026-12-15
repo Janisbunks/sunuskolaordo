@@ -123,6 +123,10 @@ if (request()->get('action') === 'clear_cart' && request()->method() === 'POST')
 
 @extends ('layouts.app')
 
+@section ('before-content')
+  @include ('sections.hero')
+@endsection
+
 @section ('content')
   <div
     class="bg-gray-50 min-h-screen py-12"
@@ -179,8 +183,6 @@ if (request()->get('action') === 'clear_cart' && request()->method() === 'POST')
 }"
   >
     <div class="max-w-4xl mx-auto px-6">
-      <h1 class="text-4xl font-bold mb-8 text-gray-900">Iepirkumu Grozs</h1>
-
       <template x-if="Object.keys(cart).length === 0">
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
           <svg class="w-24 h-24 mx-auto text-gray-300 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
