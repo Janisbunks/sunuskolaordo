@@ -1,4 +1,4 @@
-@props(['href' => '#', 'variant' => 'primary', 'size' => 'md', 'arrow' => false])
+@props (['href' => '#', 'variant' => 'primary', 'size' => 'md', 'arrow' => false])
 
 @php
 $variants = [
@@ -14,7 +14,10 @@ $sizes = [
 ];
 @endphp
 
-<a href="{{ $href }}" {{ $attributes->merge(['class' => 'inline-flex items-center justify-center rounded-full font-semibold no-underline ' . $variants[$variant] . ' ' . $sizes[$size]]) }}>
+<a
+  href="{{ $href }}"
+  {{ $attributes->merge(['class' => 'inline-flex items-center justify-center rounded-full font-semibold no-underline ' . $variants[$variant] . ' ' . $sizes[$size]]) }}
+>
   {{ $slot }}
   @if ($arrow)
     <x-ds.icon name="arrow-right" :size="$size === 'sm' ? 16 : 18" />

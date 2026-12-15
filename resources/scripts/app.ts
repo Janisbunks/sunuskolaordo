@@ -35,7 +35,12 @@ const preselectClass = (slug: string | null): void => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  preselectClass(new URLSearchParams(window.location.search).get('nodarbiba'));
+  // ?nodarbiba=<slug> wins; on a class page fall back to that class.
+  preselectClass(
+    new URLSearchParams(window.location.search).get('nodarbiba') ??
+      document.querySelector<HTMLElement>('#kontakti')?.dataset.current ??
+      null,
+  );
 
   document.addEventListener('click', (event) => {
     const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-nodarbiba-link]');

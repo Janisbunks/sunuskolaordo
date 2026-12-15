@@ -22,7 +22,10 @@ class Hero extends Composer
                 'subtitle' => $this->subtitle(),
                 'trail' => $this->trail(),
                 'image' => $this->image(),
-                'focus' => $this->field('hero_focus') ?: '55% 22%',
+                'photo' => is_singular('nodarbibas') ? 'nodarbiba' : 'default',
+                'focus' => $this->field('hero_focus') ?: (is_singular('nodarbibas') && ! $this->image() ? '55% 15%' : '55% 22%'),
+                // Class pages with key facts: the facts card overlaps the hero bottom.
+                'overlap' => is_singular('nodarbibas') && ! empty(get_field('key_facts', get_queried_object_id())),
             ],
         ];
     }

@@ -38,28 +38,33 @@ class FrontPage extends Composer
     public function with()
     {
         return match ($this->view->name()) {
-            'sections.front-page.tuvakas-nodarbibas' => ['groups' => $this->upcomingGroups()],
+            'sections.front-page.tuvakas-nodarbibas' => ['groups' => self::groups(limit: 3)],
             'sections.front-page.nodarbibas' => ['classes' => $this->classes()],
             'sections.front-page.raksti' => ['articles' => $this->articles(), 'articlesUrl' => $this->articlesUrl()],
             'sections.front-page.atsauksmes' => ['reviews' => $this->reviews()],
-            'sections.kontakt-sekcija' => ['classSlugs' => $this->classSlugs()],
+            'sections.kontakt-sekcija' => [
+                'classSlugs' => $this->classSlugs(),
+                'currentClass' => is_singular('nodarbibas') ? get_post_field('post_name', get_queried_object_id()) : null,
+            ],
             default => [],
         };
     }
 
     /**
-     * Upcoming groups across all classes: past ones hidden, soonest first.
+     * Upcoming groups (Options → "Tuvākās nodarbības"): past ones hidden, soonest first.
+     * Homepage: 3 soonest across all classes. Class page: all groups of that class.
      */
-    public function upcomingGroups(int $limit = 3): Collection
+    public static function groups(?int $classId = null, ?int $limit = null): Collection
     {
         $rows = get_field('tuvakas_grupas', 'option')['grupa'] ?? [];
         $today = current_time('Y-m-d');
 
         return collect($rows ?: [])
             ->filter(fn ($row) => ! empty($row['start_date']) && ! empty($row['nodarbiba']) && $row['start_date'] >= $today)
+            ->filter(fn ($row) => $classId === null || (int) $row['nodarbiba'] === $classId)
             ->filter(fn ($row) => get_post_status($row['nodarbiba']) === 'publish')
             ->sortBy('start_date')
-            ->take($limit)
+            ->when($limit, fn ($groups) => $groups->take($limit))
             ->map(function ($row) {
                 $date = \DateTimeImmutable::createFromFormat('Y-m-d', $row['start_date']);
                 $total = (int) ($row['spots_total'] ?? 0);

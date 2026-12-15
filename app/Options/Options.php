@@ -215,17 +215,24 @@ class Options extends Field
       ->endGroup()
 
       ->addGroup('sertifikati')
-      ->addRepeater('sertifikats')
+      ->addRepeater('sertifikats', [
+        'label' => 'Sertifikāti',
+        'layout' => 'block',
+        'collapsed' => 'title',
+        'button_label' => 'Pievienot sertifikātu',
+      ])
       ->addText('title', [
-        'label' => 'File Title',
-        'required' => 1
+        'label' => 'Nosaukums',
+        'required' => 1,
+        'wrapper' => ['width' => '60'],
       ])
       ->addFile('file', [
-        'label' => 'Upload File',
-        'instructions' => 'Upload PDF or image files',
+        'label' => 'Fails',
+        'instructions' => 'PDF vai attēls',
         'required' => 1,
         'mime_types' => 'pdf, jpg, jpeg, png, gif, webp',
-        'return_format' => 'array'
+        'return_format' => 'array',
+        'wrapper' => ['width' => '40'],
       ])
       ->addSelect('type', [
         'label' => 'Veids',
