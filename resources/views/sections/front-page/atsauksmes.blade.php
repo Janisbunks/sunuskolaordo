@@ -1,74 +1,88 @@
-<section class="py-8 relative overflow-hidden">
-  <picture class="absolute inset-0 w-full h-full">
-    <source srcset="@asset('images/backgrounds/bg-hero.jpg?as=webp')" type="image/webp" />
-    <source srcset="@asset('images/backgrounds/bg-hero.jpg')" type="image/jpg" />
-    <img
-      src="@asset('images/backgrounds/bg-hero.jpg')"
-      alt="Hero Background"
-      class="w-full h-full object-cover object-center"
-      loading="eager"
-    />
-  </picture>
-  <div class="absolute inset-0 bg-black/50"></div>
-  <div class="container relative mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center space-x-2 text-white/90 font-medium text-sm uppercase tracking-wider mb-4">
-          <span class="w-8 h-px bg-white/90"></span>
-          <span>Klientu Atsauksmes</span>
-          <span class="w-8 h-px bg-white/90"></span>
-        </div>
-        <h2 class="text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">Atsauksmes</h2>
-        <p class="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">Ko mūsu klienti saka par mūsu suņu apmācības pakalpojumiem un rezultātiem</p>
-      </div>
-      <div class="relative">
-        @hasoption ('atsauksmes')
-        @options ('atsauksmes')
-          <div class="swiper swiper-atsauksmes lg:max-w-3xl xl:max-w-5xl mx-auto">
-            <div class="swiper-wrapper">
-              @options ('atsauksme_single')
-                <div class="swiper-slide bg-white/80 rounded-2xl p-4">
-                  <div class="flex justify-center mb-6">
-                    <div
-                      class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center"
-                    >
-                      <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                      </svg>
-                    </div>
-                  </div>
-                  <div class="text-center">
-                    <div class="text-black text-lg md:text-xl leading-relaxed italic [&_p]:mb-2.5">
-                      @sub ('description')
-                    </div>
-                  </div>
-                </div>
-              @endoptions
-            </div>
-          </div>
-          <div class="swiper-button-prev hidden md:block"><x-icon-swiper-arrow-left /></div>
-          <div class="swiper-button-next hidden md:block"><x-icon-swiper-arrow-right /></div>
-        @endoptions
-        @endhasoptions
-      </div>
-    </div>
-  </div>
-</section>
+@if ($reviews->isNotEmpty())
+  <section class="ds bg-white text-ink" aria-labelledby="atsauksmes-title">
+    <div class="mx-auto flex max-w-site flex-col items-center gap-12 px-6 py-28">
+      <x-ds.heading
+        id="atsauksmes-title"
+        eyebrow="Klientu atsauksmes"
+        title="Atsauksmes"
+        intro="Ko mūsu klienti saka par mūsu suņu apmācības pakalpojumiem un rezultātiem."
+        centered
+      />
 
-@push ('after-scripts')
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const swiper = new Swiper('.swiper-atsauksmes', {
-        direction: 'horizontal',
-        loop: true,
-        spaceBetween: 40,
-        autoHeight: true,
-        slidesPerView: 1,
-        navigation: {
-          nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
-        },
+      <div class="flex w-full max-w-[880px] items-center gap-5">
+        @if ($reviews->count() > 1)
+          <button
+            type="button"
+            class="ds-reviews-prev hidden h-[52px] w-[52px] flex-none cursor-pointer items-center justify-center rounded-full border border-line-dot bg-white text-ink hover:border-ink nav:flex"
+            aria-label="Iepriekšējā atsauksme"
+          >
+            <x-ds.icon name="chevron-left" size="20" />
+          </button>
+        @endif
+
+        <div class="swiper ds-reviews min-w-0 flex-auto">
+          <div class="swiper-wrapper">
+            @foreach ($reviews as $review)
+              <figure class="swiper-slide m-0 flex !h-auto flex-col gap-5 rounded-3xl bg-cream p-[clamp(28px,4vw,48px)] text-body">
+                <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="#C2571B">
+                  <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1zm12 0c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+                </svg>
+                @if ($review->headline)
+                  <p class="m-0 font-serif text-[clamp(20px,2.2vw,26px)] font-semibold leading-[1.35] text-ink">{!! $review->headline !!}</p>
+                @endif
+                <blockquote class="m-0 flex flex-col gap-3 text-base leading-[1.7] text-muted">
+                  @foreach ($review->body as $paragraph)
+                    <p class="m-0">{!! $paragraph !!}</p>
+                  @endforeach
+                </blockquote>
+                <figcaption class="mt-auto flex items-center gap-3 border-t border-line-soft pt-4 text-[15px] text-subtle">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent-tint text-accent">
+                    <x-ds.icon name="user" size="20" />
+                  </span>
+                  <strong class="text-ink">Klienta atsauksme</strong>
+                </figcaption>
+              </figure>
+            @endforeach
+          </div>
+        </div>
+
+        @if ($reviews->count() > 1)
+          <button
+            type="button"
+            class="ds-reviews-next hidden h-[52px] w-[52px] flex-none cursor-pointer items-center justify-center rounded-full border border-line-dot bg-white text-ink hover:border-ink nav:flex"
+            aria-label="Nākamā atsauksme"
+          >
+            <x-ds.icon name="chevron-right" size="20" />
+          </button>
+        @endif
+      </div>
+
+      @if ($reviews->count() > 1)
+        <div class="ds-reviews-dots flex items-center justify-center gap-2.5"></div>
+      @endif
+    </div>
+  </section>
+
+  @push ('after-scripts')
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        if (typeof Swiper === 'undefined' || !document.querySelector('.ds-reviews')) return;
+
+        new Swiper('.ds-reviews', {
+          slidesPerView: 1,
+          spaceBetween: 24,
+          loop: {{ $reviews->count() > 1 ? 'true' : 'false' }},
+          autoHeight: true,
+          a11y: { prevSlideMessage: 'Iepriekšējā atsauksme', nextSlideMessage: 'Nākamā atsauksme' },
+          navigation: { prevEl: '.ds-reviews-prev', nextEl: '.ds-reviews-next' },
+          pagination: {
+            el: '.ds-reviews-dots',
+            clickable: true,
+            bulletClass: 'ds-dot',
+            bulletActiveClass: 'ds-dot-active',
+          },
+        });
       });
-    });
-  </script>
-@endpush
+    </script>
+  @endpush
+@endif
